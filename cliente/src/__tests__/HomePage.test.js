@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import HomePage from '../../components/HomePage';
+import HomePage from '../components/HomePage';
 
 const mockSocket = {
     on: jest.fn(),

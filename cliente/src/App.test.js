@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renderiza la aplicación correctamente', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  // Verifica que existe el título ChatESPE
+  expect(screen.getByText(/Chat/i)).toBeInTheDocument();
+  expect(screen.getByText(/ESPE/i)).toBeInTheDocument();
 });

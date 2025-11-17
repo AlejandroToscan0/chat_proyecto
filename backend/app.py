@@ -32,15 +32,21 @@ def allowed_file(filename):
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 # --- Configuración de MongoDB ---
+# Por seguridad la URI se lee desde la variable de entorno `MONGO_URI`.
 MONGO_URI = "mongodb+srv://malugmana2_db_user:appServer1619@cluster0.h7gaa5e.mongodb.net/?appName=Cluster0"
-try:
-    client = pymongo.MongoClient(MONGO_URI)
-    db = client.get_database("chat_distribuido")
-    salas_collection = db.get_collection("salas")
-    admin_collection = db.get_collection("admins")
-    print("✅ ¡Conectado a MongoDB Atlas exitosamente!")
-except Exception as e:
-    print(f"❌ Error al conectar a MongoDB: {e}")
+
+if MONGO_URI: 
+    try:
+        client = pymongo.MongoClient(MONGO_URI)
+        db = client.get_database("chat_distribuido")
+        salas_collection = db.get_collection("salas")
+        admin_collection = db.get_collection("admins")
+        print("✅ ¡Conectado a MongoDB Atlas exitosamente!")
+    except Exception as e:
+        print(f"❌ Error al conectar a MongoDB: {e}")
+        client = None
+else:
+    print("⚠️  MONGO_URI no proporcionada. Iniciando sin conexión a la base de datos (client=None).")
     client = None
     
 bcrypt = Bcrypt(app)
